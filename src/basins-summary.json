@@ -1,0 +1,2018 @@
+[
+  {
+    "slug": "tampa-bay",
+    "name": "Tampa Bay, St. Pete & Clearwater",
+    "shortName": "Tampa Bay",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 28,
+    "quotedPerFtRange": "$22-$38/ft",
+    "trueOtd28FtRange": "$845-$1,280/mo",
+    "avgWaitEn": "6-18 months",
+    "inlandPriceRange": "$220-$340",
+    "otdSavingsYr": "$7,200-$10,400",
+    "inflationPct": "+31%",
+    "peakDropWindowEn": "May-Jun & Oct-Nov (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/tampa-bay/",
+    "specs": [
+      {
+        "loa": 45,
+        "h": 15,
+        "w": 30000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 17,
+        "w": 26000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14,
+        "w": 25000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 48,
+        "h": 16,
+        "w": 35000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 11,
+        "w": 22000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 14,
+        "w": 26000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 11.5,
+        "w": 12000,
+        "wind": 120,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 13.5,
+        "w": 25000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14.5,
+        "w": 27000,
+        "wind": 125,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 12.5,
+        "w": 18000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14,
+        "w": 24000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 35,
+        "h": 12.5,
+        "w": 16000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 34,
+        "h": 12,
+        "w": 15000,
+        "wind": 120,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 12,
+        "w": 14000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 13,
+        "w": 18000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 55,
+        "h": 18,
+        "w": 35000,
+        "wind": 95,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 14,
+        "w": 30000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 27,
+        "h": 7.8,
+        "w": 10000,
+        "wind": 125,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "miami-biscayne-bay",
+    "name": "Miami & Biscayne Bay",
+    "shortName": "Miami",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 44,
+    "quotedPerFtRange": "$34-$55+/ft",
+    "trueOtd28FtRange": "$1,180-$1,690/mo",
+    "avgWaitEn": "9-18 months",
+    "inlandPriceRange": "$240-$395",
+    "otdSavingsYr": "$9,400-$11,800",
+    "inflationPct": "+33%",
+    "peakDropWindowEn": "May-Jun snowbird turnover (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/miami-biscayne-bay/",
+    "specs": [
+      {
+        "loa": 55,
+        "h": 15.5,
+        "w": 70000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 13,
+        "w": 30000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 12,
+        "w": 25000,
+        "wind": 170,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 44,
+        "h": 16,
+        "w": 35000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 50,
+        "h": 14,
+        "w": 40000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 12,
+        "w": 18000,
+        "wind": 145,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 43,
+        "h": 12,
+        "w": 25000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 13,
+        "w": 22000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14,
+        "w": 28000,
+        "wind": 120,
+        "enc": false,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 33,
+        "h": 11,
+        "w": 20000,
+        "wind": 155,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 39,
+        "h": 12,
+        "w": 22000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 85,
+        "h": 18,
+        "w": 170000,
+        "wind": 135,
+        "enc": false,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 15,
+        "w": 30000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 25000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "fort-lauderdale-broward",
+    "name": "Fort Lauderdale & Broward",
+    "shortName": "Fort Lauderdale",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 38,
+    "quotedPerFtRange": "$30-$48/ft",
+    "trueOtd28FtRange": "$1,080-$1,520/mo",
+    "avgWaitEn": "8-18 months",
+    "inlandPriceRange": "$235-$380",
+    "otdSavingsYr": "$8,400-$11,200",
+    "inflationPct": "+29%",
+    "peakDropWindowEn": "Apr-Jun post-season (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/fort-lauderdale-broward/",
+    "specs": [
+      {
+        "loa": 46,
+        "h": 18,
+        "w": 32000,
+        "wind": 170,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 50,
+        "h": 15,
+        "w": 30000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 55,
+        "h": 16,
+        "w": 30000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 16,
+        "w": 35000,
+        "wind": 170,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 52,
+        "h": 16.5,
+        "w": 35000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 43,
+        "h": 15,
+        "w": 35000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 15,
+        "w": 30000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14,
+        "w": 26000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 50,
+        "h": 15,
+        "w": 25000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 11.2,
+        "w": 22000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 35,
+        "h": 11.2,
+        "w": 16000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 39,
+        "h": 12.5,
+        "w": 20000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 10.5,
+        "w": 12000,
+        "wind": 125,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "sarasota-bradenton",
+    "name": "Sarasota, Bradenton & Venice",
+    "shortName": "Sarasota",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 30,
+    "quotedPerFtRange": "$24-$38/ft",
+    "trueOtd28FtRange": "$880-$1,260/mo",
+    "avgWaitEn": "6-16 months",
+    "inlandPriceRange": "$215-$330",
+    "otdSavingsYr": "$6,900-$9,800",
+    "inflationPct": "+30%",
+    "peakDropWindowEn": "May-Jul & Nov (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/sarasota-bradenton/",
+    "specs": [
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 30000,
+        "wind": 160,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 37,
+        "h": 17.3,
+        "w": 25000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14.5,
+        "w": 28000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 15.5,
+        "w": 35000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 25000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 13.5,
+        "w": 22000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 13.5,
+        "w": 22000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 16800,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 12,
+        "w": 15000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 39.5,
+        "h": 13.5,
+        "w": 25000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 12,
+        "w": 20000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 13.5,
+        "w": 25000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 38,
+        "h": 14.5,
+        "w": 22000,
+        "wind": 135,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "naples-marco-island",
+    "name": "Naples, Marco Island & Fort Myers",
+    "shortName": "Naples / Marco",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 34,
+    "quotedPerFtRange": "$27-$44/ft",
+    "trueOtd28FtRange": "$980-$1,420/mo",
+    "avgWaitEn": "8-24 months",
+    "inlandPriceRange": "$230-$360",
+    "otdSavingsYr": "$8,100-$11,200",
+    "inflationPct": "+35%",
+    "peakDropWindowEn": "Apr-Jun & Oct (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/naples-marco-island/",
+    "specs": [
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 20000,
+        "wind": 200,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 50,
+        "h": 15,
+        "w": 35000,
+        "wind": 170,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 55,
+        "h": 16,
+        "w": 55000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 44,
+        "h": 15,
+        "w": 35000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 15,
+        "w": 42000,
+        "wind": 160,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 11.5,
+        "w": 28000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 16,
+        "w": 30000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 60,
+        "h": 18,
+        "w": 45000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 37,
+        "h": 11.5,
+        "w": 20000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 13.5,
+        "w": 24000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 12,
+        "w": 18000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 44,
+        "h": 14,
+        "w": 27000,
+        "wind": 130,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 15.5,
+        "w": 30000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "palm-beach-jupiter",
+    "name": "Palm Beach & Jupiter",
+    "shortName": "Palm Beach / Jupiter",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 38,
+    "quotedPerFtRange": "$30-$48/ft",
+    "trueOtd28FtRange": "$1,090-$1,540/mo",
+    "avgWaitEn": "8-20 months",
+    "inlandPriceRange": "$240-$385",
+    "otdSavingsYr": "$8,600-$11,400",
+    "inflationPct": "+32%",
+    "peakDropWindowEn": "May-Jun (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/palm-beach-jupiter/",
+    "specs": [
+      {
+        "loa": 60,
+        "h": 22,
+        "w": 75000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 17,
+        "w": 23000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 15.5,
+        "w": 30000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 16,
+        "w": 35000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 39,
+        "h": 15,
+        "w": 20000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 15,
+        "w": 24000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 31,
+        "h": 12.5,
+        "w": 15000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 13.5,
+        "w": 18000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 14,
+        "w": 22000,
+        "wind": 145,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 110,
+        "h": 22,
+        "w": 300000,
+        "wind": 135,
+        "enc": false,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "florida-keys",
+    "name": "Florida Keys (Key Largo to Key West)",
+    "shortName": "Florida Keys",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 40,
+    "quotedPerFtRange": "$32-$52/ft",
+    "trueOtd28FtRange": "$1,150-$1,640/mo",
+    "avgWaitEn": "10-24 months",
+    "inlandPriceRange": "$250-$410",
+    "otdSavingsYr": "$9,000-$11,800",
+    "inflationPct": "+34%",
+    "peakDropWindowEn": "May & Sep-Oct (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/florida-keys/",
+    "specs": [
+      {
+        "loa": 50,
+        "h": 15,
+        "w": 35000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 13,
+        "w": 20000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 11,
+        "w": 20000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 44,
+        "h": 16,
+        "w": 35000,
+        "wind": 175,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 39,
+        "h": 13,
+        "w": 26000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 11,
+        "w": 18000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 12,
+        "w": 22000,
+        "wind": 160,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 12,
+        "w": 20000,
+        "wind": 140,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 13,
+        "w": 26000,
+        "wind": 125,
+        "enc": false,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 34,
+        "h": 12,
+        "w": 20000,
+        "wind": 135,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 25,
+        "h": 11,
+        "w": 14000,
+        "wind": 125,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 11.5,
+        "w": 28000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 165,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 15,
+        "w": 25000,
+        "wind": 145,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 140,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "jacksonville-st-augustine",
+    "name": "Jacksonville & St. Augustine",
+    "shortName": "Jacksonville",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 22,
+    "quotedPerFtRange": "$17-$28/ft",
+    "trueOtd28FtRange": "$690-$980/mo",
+    "avgWaitEn": "4-12 months",
+    "inlandPriceRange": "$185-$295",
+    "otdSavingsYr": "$5,200-$7,600",
+    "inflationPct": "+24%",
+    "peakDropWindowEn": "Oct-Nov & Mar (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/jacksonville-st-augustine/",
+    "specs": [
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 25000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 15,
+        "w": 30000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 13,
+        "w": 20000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 44,
+        "h": 15.5,
+        "w": 35000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 30,
+        "h": 12,
+        "w": 15000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 15,
+        "w": 32000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 12,
+        "w": 18000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 13,
+        "w": 15000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 11,
+        "w": 15000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 28,
+        "h": 11,
+        "w": 12000,
+        "wind": 120,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 135,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "destin-emerald-coast",
+    "name": "Destin, PCB & Emerald Coast",
+    "shortName": "Destin / Emerald Coast",
+    "stateSlug": "florida",
+    "stateAbbr": "FL",
+    "quotedBaseRate": 24,
+    "quotedPerFtRange": "$18-$32/ft",
+    "trueOtd28FtRange": "$730-$1,080/mo",
+    "avgWaitEn": "6-14 months",
+    "inlandPriceRange": "$190-$310",
+    "otdSavingsYr": "$5,800-$8,400",
+    "inflationPct": "+27%",
+    "peakDropWindowEn": "Sep-Nov post-summer (1st-5th)",
+    "url": "https://boatstorageradar.com/florida/destin-emerald-coast/",
+    "specs": [
+      {
+        "loa": 48,
+        "h": 17.5,
+        "w": 35000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 50,
+        "h": 18,
+        "w": 40000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 16,
+        "w": 28000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 44,
+        "h": 15.5,
+        "w": 35000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 50,
+        "h": 17,
+        "w": 40000,
+        "wind": 125,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 37,
+        "h": 15,
+        "w": 20000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 16,
+        "w": 30000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 36,
+        "h": 14,
+        "w": 20000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 17,
+        "w": 35000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 15,
+        "w": 28000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 12.5,
+        "w": 18000,
+        "wind": 125,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 13.5,
+        "w": 18000,
+        "wind": 140,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 135,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "houston-galveston-bay",
+    "name": "Houston, Clear Lake & Galveston Bay",
+    "shortName": "Houston / Galveston",
+    "stateSlug": "texas",
+    "stateAbbr": "TX",
+    "quotedBaseRate": 21,
+    "quotedPerFtRange": "$11-$28/ft",
+    "trueOtd28FtRange": "$670-$990/mo",
+    "avgWaitEn": "4-12 months",
+    "inlandPriceRange": "$175-$285",
+    "otdSavingsYr": "$4,800-$7,800",
+    "inflationPct": "+26%",
+    "peakDropWindowEn": "Oct-Nov & Feb (1st-5th)",
+    "url": "https://boatstorageradar.com/texas/houston-galveston-bay/",
+    "specs": [
+      {
+        "loa": 50,
+        "h": 13,
+        "w": 35000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 13,
+        "w": 28000,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 14,
+        "w": 35000,
+        "wind": 150,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 14.5,
+        "w": 35000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 42,
+        "h": 13,
+        "w": 28000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 12,
+        "w": 22000,
+        "wind": 150,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 13,
+        "w": 19050,
+        "wind": 155,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 10,
+        "w": 14000,
+        "wind": 140,
+        "enc": true,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 28,
+        "h": 11,
+        "w": 12000,
+        "wind": 135,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 18,
+        "w": 9000,
+        "wind": 135,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 45,
+        "h": 14,
+        "w": 30000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 45,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "san-diego-orange-county",
+    "name": "San Diego & Orange County (Newport / Dana Point)",
+    "shortName": "San Diego / OC",
+    "stateSlug": "california",
+    "stateAbbr": "CA",
+    "quotedBaseRate": 32,
+    "quotedPerFtRange": "$26-$45/ft",
+    "trueOtd28FtRange": "$950-$1,480/mo",
+    "avgWaitEn": "12-36 months",
+    "inlandPriceRange": "$240-$395",
+    "otdSavingsYr": "$7,800-$11,500",
+    "inflationPct": "+28%",
+    "peakDropWindowEn": "Oct-Dec off-season (1st-5th)",
+    "url": "https://boatstorageradar.com/california/san-diego-orange-county/",
+    "specs": [
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 28000,
+        "wind": 130,
+        "enc": false,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 11.5,
+        "w": 15000,
+        "wind": 130,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 18,
+        "w": 18000,
+        "wind": 120,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 125,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 45,
+        "h": 18,
+        "w": 20000,
+        "wind": 115,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 46,
+        "h": 22,
+        "w": 20000,
+        "wind": 120,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 22,
+        "w": 20000,
+        "wind": 115,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 22,
+        "w": 200000,
+        "wind": 120,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 18,
+        "w": 18000,
+        "wind": 115,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 20,
+        "w": 18000,
+        "wind": 115,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 18,
+        "w": 12000,
+        "wind": 110,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 25,
+        "h": 18,
+        "w": 10000,
+        "wind": 115,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 120,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 22000,
+        "wind": 115,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 115,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  },
+  {
+    "slug": "charleston-mount-pleasant",
+    "name": "Charleston & Mount Pleasant",
+    "shortName": "Charleston",
+    "stateSlug": "south-carolina",
+    "stateAbbr": "SC",
+    "quotedBaseRate": 27,
+    "quotedPerFtRange": "$22-$35/ft",
+    "trueOtd28FtRange": "$810-$1,190/mo",
+    "avgWaitEn": "8-18 months",
+    "inlandPriceRange": "$195-$320",
+    "otdSavingsYr": "$6,400-$9,200",
+    "inflationPct": "+29%",
+    "peakDropWindowEn": "Oct-Nov winter haul-out (1st-5th)",
+    "url": "https://boatstorageradar.com/south-carolina/charleston-mount-pleasant/",
+    "specs": [
+      {
+        "loa": 40,
+        "h": 14,
+        "w": 20000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 12,
+        "w": 15000,
+        "wind": 145,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 35,
+        "h": 12,
+        "w": 18000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 42,
+        "h": 15,
+        "w": 30000,
+        "wind": 145,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 32,
+        "h": 11.5,
+        "w": 16000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 35,
+        "h": 12.5,
+        "w": 18000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 30,
+        "h": 11.5,
+        "w": 15000,
+        "wind": 135,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 35,
+        "h": 12.5,
+        "w": 18000,
+        "wind": 140,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 12,
+        "w": 16000,
+        "wind": 145,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 38,
+        "h": 13,
+        "w": 20000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 28,
+        "h": 11.5,
+        "w": 14000,
+        "wind": 145,
+        "enc": false,
+        "storm": false,
+        "inland": false,
+        "open": false
+      },
+      {
+        "loa": 32,
+        "h": 12,
+        "w": 15000,
+        "wind": 125,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": false
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 25000,
+        "wind": 140,
+        "enc": true,
+        "storm": true,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 40,
+        "h": 14.5,
+        "w": 22000,
+        "wind": 135,
+        "enc": false,
+        "storm": false,
+        "inland": true,
+        "open": true
+      },
+      {
+        "loa": 29,
+        "h": 7.8,
+        "w": 12000,
+        "wind": 130,
+        "enc": true,
+        "storm": false,
+        "inland": true,
+        "open": false
+      }
+    ]
+  }
+]

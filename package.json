@@ -1,0 +1,12 @@
+{
+  "name": "boat-storage-radar-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server & 2027 US 12-basin coastal boat storage engineering benchmark for BoatStorageRadar.com",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://boatstorageradar.com/mcp/",
+  "devDependencies": {
+    "cf": "^1.1.0",
+    "wrangler": "^4.174.0"
+  }
+}
