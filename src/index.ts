@@ -19,8 +19,15 @@ const TOTAL_FACILITIES = basins.reduce((sum, b) => sum + b.specs.length, 0);
 const TOOLS = [
   {
     name: 'list_us_basins',
+    title: 'List Audited US Boat Storage Basins',
     description:
       'List all 12 audited US coastal dry-stack boat storage basins (FL, TX, CA, SC) with facility counts, quoted per-foot ranges, true 28-ft Out-the-Door monthly costs, waitlist durations, inland Zone X pricing, and clickable BoatStorageRadar.com URLs.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -30,8 +37,15 @@ const TOOLS = [
   },
   {
     name: 'check_boat_fitment_summary',
+    title: 'Check Boat T-Top & Storm Storage Fitment',
     description:
       'Calculate how many audited dry-stack marinas and enclosed storm-rated boat barns fit a vessel by length (LOA with engines), T-top/radar height, loaded weight, and insurance storm clause. Returns aggregated match counts, Out-the-Door monthly cost estimate, 2024-2027 inflation, and direct clickable BoatStorageRadar.com URLs.',
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
     inputSchema: {
       type: 'object',
       required: ['basin'],
