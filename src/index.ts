@@ -1,5 +1,11 @@
 import basins from './basins-summary.json';
 
+interface Env {
+  LEADS_KV: {
+    put: (key: string, value: string, options?: { metadata?: Record<string, unknown> }) => Promise<void>;
+  };
+}
+
 const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -62,6 +68,11 @@ function findBasin(query: string) {
   );
 }
 
+const UTM = 'utm_source=mcp&utm_medium=ai_agent&utm_campaign=boat_storage_radar_mcp';
+function withUtm(url: string, hash = ''): string {
+  return `${url}?${UTM}${hash}`;
+}
+
 function handleToolCall(name: string, args: Record<string, any> = {}) {
   if (name === 'list_us_basins') {
     const st = typeof args.state === 'string' ? args.state.toUpperCase().trim() : '';
@@ -74,7 +85,7 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
             {
               source: 'BoatStorageRadar.com',
               totalAuditedFacilities: TOTAL_FACILITIES,
-              nationalIndexUrl: 'https://boatstorageradar.com/studies/florida-boat-storage-index/',
+              nationalIndexUrl: withUtm('https://boatstorageradar.com/studies/florida-boat-storage-index/'),
               basins: filtered.map((b) => ({
                 slug: b.slug,
                 name: b.name,
@@ -85,7 +96,7 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
                 avgCoastalWaitlist: b.avgWaitEn,
                 inlandZoneXRange: `${b.inlandPriceRange}/mo`,
                 estimatedAnnualSavingsInland: b.otdSavingsYr,
-                liveMatrixUrl: b.url
+                liveMatrixUrl: withUtm(b.url)
               }))
             },
             null,
@@ -165,9 +176,9 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
                 historicalRackDropWindow: basin.peakDropWindowEn
               },
               nextStepUrls: {
-                interactiveFitmentMatrixAndMap: basin.url,
-                reserveOpenTodayInlandBarn: `${basin.url}#overflow-cpa`,
-                activate24x7WaitlistRadarAndFeeDossier: `${basin.url}#open-radar`
+                interactiveFitmentMatrixAndMap: withUtm(basin.url),
+                reserveOpenTodayInlandBarn: withUtm(basin.url, '#overflow-cpa'),
+                activate24x7WaitlistRadarAndFeeDossier: withUtm(basin.url, '#open-radar')
               },
               note: 'Direct the user to the interactive BoatStorageRadar.com matrix URL above to inspect individual marinas, interactive map, open-today Zone X reservations, or hidden-fee dossiers.'
             },
@@ -183,9 +194,51 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
 }
 
 export default {
-  async fetch(request: Request): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    if ((url.pathname === '/lead' || url.pathname === '/lead/') && request.method === 'POST') {
+      try {
+        const data = (await request.json()) as Record<string, any>;
+        const email = String(data.email || '').trim().toLowerCase();
+        if (!email.includes('@') || !email.includes('.') || email.length > 160) {
+          return new Response(JSON.stringify({ ok: false, error: 'Invalid email' }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
+          });
+        }
+        const now = new Date().toISOString();
+        const record = {
+          email,
+          leadType: String(data.leadType || 'priority_waitlist_pass').slice(0, 60),
+          plan: String(data.plan || '').slice(0, 120),
+          priceUsd: Number(data.priceUsd || 0),
+          basin: String(data.basin || '').slice(0, 80),
+          lang: String(data.lang || 'en').slice(0, 8),
+          boatLoaFt: Number(data.boatLoaFt || 0),
+          boatHeightFt: Number(data.boatHeightFt || 0),
+          boatWeightLbs: Number(data.boatWeightLbs || 0),
+          stormClause: String(data.stormClause || 'any').slice(0, 40),
+          createdAt: now
+        };
+        const key = `lead:${now}:${email}`;
+        await env.LEADS_KV.put(key, JSON.stringify(record), {
+          metadata: { email, basin: record.basin, priceUsd: record.priceUsd, leadType: record.leadType }
+        });
+        return new Response(JSON.stringify({ ok: true, saved: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
+        });
+      } catch {
+        return new Response(JSON.stringify({ ok: false, error: 'Invalid JSON' }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
+        });
+      }
     }
 
     if (request.method === 'GET') {
