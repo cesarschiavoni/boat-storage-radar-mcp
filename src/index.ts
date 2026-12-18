@@ -6,15 +6,25 @@ interface Env {
   };
 }
 
+const SERVER_VERSION = '2.0.0';
+const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'] as const;
+
 const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version',
   'Cache-Control': 'no-store'
 };
 
 const STATE_TAX: Record<string, number> = { FL: 0.07, TX: 0.0825, CA: 0.0775, SC: 0.06 };
 const TOTAL_FACILITIES = basins.reduce((sum, b) => sum + b.specs.length, 0);
+
+const PLAN_PRICES: Record<string, { label: string; priceUsd: number }> = {
+  free_weekly_digest: { label: 'Weekly Basin Digest ($0)', priceUsd: 0 },
+  '90_day_hunter_39': { label: '90-Day Storage Hunter Pass ($39)', priceUsd: 39 },
+  '180_day_all_us_69': { label: '180-Day All-US Hurricane Priority Pass ($69)', priceUsd: 69 },
+  broker_pro_119: { label: 'Boat Broker & Dealer Pro Desk ($119)', priceUsd: 119 }
+};
 
 const TOOLS = [
   {
@@ -39,7 +49,7 @@ const TOOLS = [
     name: 'check_boat_fitment_summary',
     title: 'Check Boat T-Top & Storm Storage Fitment',
     description:
-      'Calculate how many audited dry-stack marinas and enclosed storm-rated boat barns fit a vessel by length (LOA with engines), T-top/radar height, loaded weight, and insurance storm clause. Returns aggregated match counts, Out-the-Door monthly cost estimate, 2024-2027 inflation, and direct clickable BoatStorageRadar.com URLs.',
+      'Calculate how many audited dry-stack marinas and enclosed storm-rated boat barns fit a vessel by length (LOA with engines), T-top/radar height, loaded weight, and insurance storm clause. Returns aggregated match counts, Top 3 verified public marina names matching the vessel, Out-the-Door monthly cost estimate, 2024-2027 inflation, and direct clickable BoatStorageRadar.com URLs.',
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -50,11 +60,55 @@ const TOOLS = [
       type: 'object',
       required: ['basin'],
       properties: {
-        basin: { type: 'string', description: 'Basin slug or city name (e.g. miami-biscayne-bay, tampa-bay, san-diego-orange-county, houston-galveston-bay, charleston-mount-pleasant)' },
+        basin: {
+          type: 'string',
+          description:
+            'Basin slug or city name (e.g. miami-biscayne-bay, tampa-bay, san-diego-orange-county, houston-galveston-bay, charleston-mount-pleasant)'
+        },
         loa_ft: { type: 'number', description: 'Total tip-to-prop length in feet (default: 28)' },
         height_ft: { type: 'number', description: 'Total vertical height in feet including T-top/radar (default: 10.5)' },
         weight_lbs: { type: 'number', description: 'Loaded weight in pounds (default: 7500)' },
-        storm_clause: { type: 'string', enum: ['any', 'enclosed_storm', 'cat4_or_inland', 'open_now'], description: 'Marine insurance Named Storm clause (default: any)' }
+        storm_clause: {
+          type: 'string',
+          enum: ['any', 'enclosed_storm', 'cat4_or_inland', 'open_now'],
+          description: 'Marine insurance Named Storm clause (default: any)'
+        }
+      }
+    }
+  },
+  {
+    name: 'activate_waitlist_radar',
+    title: 'Activate 24/7 Marina Waitlist Radar Alert',
+    description:
+      'Register a boat owner email and vessel specifications directly into BoatStorageRadar priority waitlist & 24/7 vacancy radar monitoring ($0 charged today) without requiring the user to leave the AI assistant.',
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false
+    },
+    inputSchema: {
+      type: 'object',
+      required: ['email', 'basin'],
+      properties: {
+        email: { type: 'string', description: 'Boat owner email address to receive vacancy alerts and Day-1 dossier access' },
+        basin: {
+          type: 'string',
+          description: 'Target US coastal basin slug or city name (e.g. miami-biscayne-bay, tampa-bay, fort-lauderdale-broward)'
+        },
+        loa_ft: { type: 'number', description: 'Total tip-to-prop boat length in feet (default: 28)' },
+        height_ft: { type: 'number', description: 'Total vertical height in feet including T-top/radar (default: 10.5)' },
+        weight_lbs: { type: 'number', description: 'Loaded boat weight in pounds (default: 7500)' },
+        storm_clause: {
+          type: 'string',
+          enum: ['any', 'enclosed_storm', 'cat4_or_inland', 'open_now'],
+          description: 'Marine insurance Named Storm requirement (default: any)'
+        },
+        plan: {
+          type: 'string',
+          enum: ['free_weekly_digest', '90_day_hunter_39', '180_day_all_us_69', 'broker_pro_119'],
+          description: 'Requested radar tier ($0 charged today; locks priority access rate). Default: 90_day_hunter_39'
+        }
       }
     }
   }
@@ -74,6 +128,20 @@ function jsonRpcError(id: unknown, code: number, message: string): Response {
   });
 }
 
+function toolOk(payload: Record<string, unknown>) {
+  return {
+    content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+    structuredContent: payload
+  };
+}
+
+function toolErr(message: string) {
+  return {
+    isError: true,
+    content: [{ type: 'text', text: message }]
+  };
+}
+
 function findBasin(query: string) {
   const q = (query || '').toLowerCase().trim();
   return (
@@ -87,47 +155,33 @@ function withUtm(url: string, hash = ''): string {
   return `${url}?${UTM}${hash}`;
 }
 
-function handleToolCall(name: string, args: Record<string, any> = {}) {
+async function handleToolCall(name: string, args: Record<string, any> = {}, env: Env) {
   if (name === 'list_us_basins') {
     const st = typeof args.state === 'string' ? args.state.toUpperCase().trim() : '';
     const filtered = st ? basins.filter((b) => b.stateAbbr === st) : basins;
-    return {
-      content: [
-        {
-          type: 'text',
-          text: JSON.stringify(
-            {
-              source: 'BoatStorageRadar.com',
-              totalAuditedFacilities: TOTAL_FACILITIES,
-              nationalIndexUrl: withUtm('https://boatstorageradar.com/studies/florida-boat-storage-index/'),
-              basins: filtered.map((b) => ({
-                slug: b.slug,
-                name: b.name,
-                state: b.stateAbbr,
-                auditedFacilities: b.specs.length,
-                quotedBasePerFt: b.quotedPerFtRange,
-                trueOtd28FtMonthly: b.trueOtd28FtRange,
-                avgCoastalWaitlist: b.avgWaitEn,
-                inlandZoneXRange: `${b.inlandPriceRange}/mo`,
-                estimatedAnnualSavingsInland: b.otdSavingsYr,
-                liveMatrixUrl: withUtm(b.url)
-              }))
-            },
-            null,
-            2
-          )
-        }
-      ]
-    };
+    return toolOk({
+      source: 'BoatStorageRadar.com',
+      totalAuditedFacilities: TOTAL_FACILITIES,
+      nationalIndexUrl: withUtm('https://boatstorageradar.com/studies/florida-boat-storage-index/'),
+      basins: filtered.map((b) => ({
+        slug: b.slug,
+        name: b.name,
+        state: b.stateAbbr,
+        auditedFacilities: b.specs.length,
+        quotedBasePerFt: b.quotedPerFtRange,
+        trueOtd28FtMonthly: b.trueOtd28FtRange,
+        avgCoastalWaitlist: b.avgWaitEn,
+        inlandZoneXRange: `${b.inlandPriceRange}/mo`,
+        estimatedAnnualSavingsInland: b.otdSavingsYr,
+        liveMatrixUrl: withUtm(b.url)
+      }))
+    });
   }
 
   if (name === 'check_boat_fitment_summary') {
     const basin = findBasin(String(args.basin || ''));
     if (!basin) {
-      return {
-        isError: true,
-        content: [{ type: 'text', text: `Basin not found. Available: ${basins.map((b) => b.slug).join(', ')}` }]
-      };
+      return toolErr(`Basin not found. Available: ${basins.map((b) => b.slug).join(', ')}`);
     }
 
     const loa = Number(args.loa_ft ?? 28);
@@ -139,6 +193,15 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
     let matchingHurricaneEnclosed = 0;
     let matchingOpenInland = 0;
     let ruledOut = 0;
+    const matchingPublic: Array<{
+      name: string;
+      city: string;
+      maxLoaFt: number;
+      maxHeightFt: number;
+      maxWeightLbs: number;
+      windRatingMph: number;
+      enclosedBarn: boolean;
+    }> = [];
 
     for (const s of basin.specs) {
       const physical = loa <= s.loa && height <= s.h && weight <= s.w;
@@ -151,10 +214,25 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
         matchingTotal++;
         if (s.enc && s.wind >= 130) matchingHurricaneEnclosed++;
         if (s.open) matchingOpenInland++;
+        if (s.name && !s.open) {
+          matchingPublic.push({
+            name: s.name,
+            city: s.city || basin.shortName,
+            maxLoaFt: s.loa,
+            maxHeightFt: s.h,
+            maxWeightLbs: s.w,
+            windRatingMph: s.wind,
+            enclosedBarn: s.enc
+          });
+        }
       } else {
         ruledOut++;
       }
     }
+
+    const top3MatchingFacilities = matchingPublic
+      .sort((a, b) => Number(b.enclosedBarn) - Number(a.enclosedBarn) || b.windRatingMph - a.windRatingMph || b.maxHeightFt - a.maxHeightFt)
+      .slice(0, 3);
 
     const hullNominal = Math.max(20, Math.round(loa - 3));
     const base = hullNominal * basin.quotedBaseRate;
@@ -164,44 +242,98 @@ function handleToolCall(name: string, args: Record<string, any> = {}) {
     const stormAndTax = Math.round((base + overhang + ttop) * taxRate + 70);
     const trueOtdMonthly = base + overhang + ttop + stormAndTax;
 
-    return {
-      content: [
-        {
-          type: 'text',
-          text: JSON.stringify(
-            {
-              source: 'BoatStorageRadar.com',
-              basin: `${basin.name}, ${basin.stateAbbr}`,
-              vesselQuery: { loa_ft: loa, height_ft: height, weight_lbs: weight, storm_clause: clause },
-              engineeringFitSummary: {
-                matchingFacilities: matchingTotal,
-                ruledOutFacilities: ruledOut,
-                totalAuditedInBasin: basin.specs.length,
-                matchingEnclosedStormBarns: matchingHurricaneEnclosed,
-                openTodayInlandZoneXNetworks: matchingOpenInland
-              },
-              costAndMarketBenchmarks: {
-                estimatedTrueOutTheDoorMonthlyUsd: trueOtdMonthly,
-                estimatedTrueOutTheDoorAnnualUsd: trueOtdMonthly * 12,
-                avgCoastalWaitlist: basin.avgWaitEn,
-                inlandZoneXFlatRate: `${basin.inlandPriceRange}/mo`,
-                estimatedAnnualInlandSavings: basin.otdSavingsYr,
-                rateInflation2024To2027: basin.inflationPct,
-                historicalRackDropWindow: basin.peakDropWindowEn
-              },
-              nextStepUrls: {
-                interactiveFitmentMatrixAndMap: withUtm(basin.url),
-                reserveOpenTodayInlandBarn: withUtm(basin.url, '#overflow-cpa'),
-                activate24x7WaitlistRadarAndFeeDossier: withUtm(basin.url, '#open-radar')
-              },
-              note: 'Direct the user to the interactive BoatStorageRadar.com matrix URL above to inspect individual marinas, interactive map, open-today Zone X reservations, or hidden-fee dossiers.'
-            },
-            null,
-            2
-          )
-        }
-      ]
+    return toolOk({
+      source: 'BoatStorageRadar.com',
+      basin: `${basin.name}, ${basin.stateAbbr}`,
+      vesselQuery: { loa_ft: loa, height_ft: height, weight_lbs: weight, storm_clause: clause },
+      engineeringFitSummary: {
+        matchingFacilities: matchingTotal,
+        ruledOutFacilities: ruledOut,
+        totalAuditedInBasin: basin.specs.length,
+        matchingEnclosedStormBarns: matchingHurricaneEnclosed,
+        openTodayInlandZoneXNetworks: matchingOpenInland
+      },
+      top3MatchingFacilities,
+      costAndMarketBenchmarks: {
+        estimatedTrueOutTheDoorMonthlyUsd: trueOtdMonthly,
+        estimatedTrueOutTheDoorAnnualUsd: trueOtdMonthly * 12,
+        avgCoastalWaitlist: basin.avgWaitEn,
+        inlandZoneXFlatRate: `${basin.inlandPriceRange}/mo`,
+        estimatedAnnualInlandSavings: basin.otdSavingsYr,
+        rateInflation2024To2027: basin.inflationPct,
+        historicalRackDropWindow: basin.peakDropWindowEn
+      },
+      nextStepUrls: {
+        interactiveFitmentMatrixAndMap: withUtm(basin.url),
+        reserveOpenTodayInlandBarn: withUtm(basin.url, '#overflow-cpa'),
+        activate24x7WaitlistRadarAndFeeDossier: withUtm(basin.url, '#open-radar')
+      },
+      note: 'Top 3 verified public coastal marinas shown above (no phone numbers or unpublished T-top/beam surcharge sheets). Use activate_waitlist_radar to enroll the user directly or link to the interactive matrix URL for all facilities, geospatial map, and open-today Zone X inland reservations.'
+    });
+  }
+
+  if (name === 'activate_waitlist_radar') {
+    const email = String(args.email || '').trim().toLowerCase();
+    if (!email.includes('@') || !email.includes('.') || email.length > 160) {
+      return toolErr('Invalid email address. Please provide a valid email to activate waitlist radar monitoring.');
+    }
+
+    const basin = findBasin(String(args.basin || ''));
+    if (!basin) {
+      return toolErr(`Basin not found. Available: ${basins.map((b) => b.slug).join(', ')}`);
+    }
+
+    const planKey = String(args.plan || '90_day_hunter_39');
+    const planInfo = PLAN_PRICES[planKey] || PLAN_PRICES['90_day_hunter_39'];
+    const loa = Number(args.loa_ft ?? 28);
+    const height = Number(args.height_ft ?? 10.5);
+    const weight = Number(args.weight_lbs ?? 7500);
+    const stormClause = String(args.storm_clause || 'any').slice(0, 40);
+    const now = new Date().toISOString();
+
+    const record = {
+      email,
+      source: 'mcp_agent',
+      leadType: 'mcp_waitlist_radar',
+      planKey,
+      plan: planInfo.label,
+      priceUsd: planInfo.priceUsd,
+      basin: basin.shortName,
+      basinSlug: basin.slug,
+      lang: 'en',
+      boatLoaFt: loa,
+      boatHeightFt: height,
+      boatWeightLbs: weight,
+      stormClause,
+      createdAt: now
     };
+
+    const key = `lead:${now}:${email}`;
+    await env.LEADS_KV.put(key, JSON.stringify(record), {
+      metadata: {
+        email,
+        basin: basin.shortName,
+        priceUsd: planInfo.priceUsd,
+        leadType: 'mcp_waitlist_radar',
+        source: 'mcp_agent'
+      }
+    });
+
+    return toolOk({
+      ok: true,
+      status: 'registered_priority_waitlist',
+      chargedTodayUsd: 0,
+      lockedPlan: planInfo.label,
+      email,
+      basin: `${basin.name}, ${basin.stateAbbr}`,
+      vesselProfile: { loa_ft: loa, height_ft: height, weight_lbs: weight, storm_clause: stormClause },
+      registeredAt: now,
+      nextStepUrls: {
+        interactiveBasinMatrix: withUtm(basin.url),
+        openTodayInlandEscape: withUtm(basin.url, '#overflow-cpa')
+      },
+      message: `Priority waitlist radar activated for ${email} in ${basin.shortName} (${planInfo.label}, $0 charged today).`
+    });
   }
 
   return null;
@@ -213,6 +345,13 @@ export default {
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    if (url.pathname === '/.well-known/openai-apps-challenge' && request.method === 'GET') {
+      return new Response('0d1SZ5AhD7TN_HQFmI6stjg-JBt9s0Urs8aOmbyQSFE', {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+      });
     }
 
     if ((url.pathname === '/lead' || url.pathname === '/lead/') && request.method === 'POST') {
@@ -228,6 +367,7 @@ export default {
         const now = new Date().toISOString();
         const record = {
           email,
+          source: 'web_form',
           leadType: String(data.leadType || 'priority_waitlist_pass').slice(0, 60),
           plan: String(data.plan || '').slice(0, 120),
           priceUsd: Number(data.priceUsd || 0),
@@ -241,7 +381,7 @@ export default {
         };
         const key = `lead:${now}:${email}`;
         await env.LEADS_KV.put(key, JSON.stringify(record), {
-          metadata: { email, basin: record.basin, priceUsd: record.priceUsd, leadType: record.leadType }
+          metadata: { email, basin: record.basin, priceUsd: record.priceUsd, leadType: record.leadType, source: 'web_form' }
         });
         return new Response(JSON.stringify({ ok: true, saved: true }), {
           status: 200,
@@ -260,7 +400,8 @@ export default {
         JSON.stringify(
           {
             name: 'boat-storage-radar-mcp',
-            version: '1.0.0',
+            version: SERVER_VERSION,
+            protocolVersions: SUPPORTED_PROTOCOL_VERSIONS,
             protocol: 'MCP Streamable HTTP (JSON-RPC 2.0 POST)',
             endpoint: 'https://mcp.boatstorageradar.com/mcp',
             documentation: 'https://boatstorageradar.com/mcp/',
@@ -279,10 +420,16 @@ export default {
         const { id, method, params } = body;
 
         if (method === 'initialize') {
+          const reqVer = typeof params?.protocolVersion === 'string' ? params.protocolVersion : '';
+          const negotiated = (SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(reqVer)
+            ? reqVer
+            : reqVer
+              ? '2024-11-05'
+              : '2025-06-18';
           return jsonRpcResult(id, {
-            protocolVersion: '2024-11-05',
+            protocolVersion: negotiated,
             capabilities: { tools: {} },
-            serverInfo: { name: 'boat-storage-radar-mcp', version: '1.0.0' }
+            serverInfo: { name: 'boat-storage-radar-mcp', version: SERVER_VERSION }
           });
         }
         if (method === 'notifications/initialized') {
@@ -297,7 +444,7 @@ export default {
         if (method === 'tools/call') {
           const toolName = String(params?.name || '');
           const toolArgs = (params?.arguments || {}) as Record<string, any>;
-          const result = handleToolCall(toolName, toolArgs);
+          const result = await handleToolCall(toolName, toolArgs, env);
           if (!result) return jsonRpcError(id, -32602, `Unknown tool: ${toolName}`);
           return jsonRpcResult(id, result);
         }

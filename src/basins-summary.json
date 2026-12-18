@@ -16,6 +16,8 @@
     "url": "https://boatstorageradar.com/florida/tampa-bay/",
     "specs": [
       {
+        "name": "Loggerhead Marina – St. Petersburg",
+        "city": "St. Petersburg, FL",
         "loa": 45,
         "h": 15,
         "w": 30000,
@@ -26,6 +28,8 @@
         "open": false
       },
       {
+        "name": "PORT 32 Tampa",
+        "city": "Tampa, FL",
         "loa": 42,
         "h": 17,
         "w": 26000,
@@ -36,6 +40,8 @@
         "open": false
       },
       {
+        "name": "PORT 32 Tierra Verde",
+        "city": "Tierra Verde / St. Pete, FL",
         "loa": 42,
         "h": 14,
         "w": 25000,
@@ -46,6 +52,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 48,
         "h": 16,
         "w": 35000,
@@ -56,6 +64,8 @@
         "open": true
       },
       {
+        "name": "The Harborage Marina at Bayboro",
+        "city": "St. Petersburg, FL",
         "loa": 40,
         "h": 11,
         "w": 22000,
@@ -66,6 +76,8 @@
         "open": false
       },
       {
+        "name": "Marker 1 Marina (Loggerhead)",
+        "city": "Dunedin, FL",
         "loa": 45,
         "h": 14,
         "w": 26000,
@@ -76,6 +88,8 @@
         "open": false
       },
       {
+        "name": "Port Tarpon Marina",
+        "city": "Tarpon Springs, FL",
         "loa": 32,
         "h": 11.5,
         "w": 12000,
@@ -86,6 +100,8 @@
         "open": false
       },
       {
+        "name": "Turtle Cove Marina",
+        "city": "Tarpon Springs, FL",
         "loa": 40,
         "h": 13.5,
         "w": 25000,
@@ -96,6 +112,8 @@
         "open": false
       },
       {
+        "name": "Anclote Harbors Marina",
+        "city": "Tarpon Springs, FL",
         "loa": 42,
         "h": 14.5,
         "w": 27000,
@@ -106,6 +124,8 @@
         "open": false
       },
       {
+        "name": "Home Port Marina",
+        "city": "Palm Harbor, FL",
         "loa": 36,
         "h": 12.5,
         "w": 18000,
@@ -116,6 +136,8 @@
         "open": false
       },
       {
+        "name": "Bay Pines Marina",
+        "city": "Seminole / St. Pete, FL",
         "loa": 42,
         "h": 14,
         "w": 24000,
@@ -126,6 +148,8 @@
         "open": false
       },
       {
+        "name": "Maximo Marina (IGY Marinas)",
+        "city": "St. Petersburg, FL",
         "loa": 35,
         "h": 12.5,
         "w": 16000,
@@ -136,6 +160,8 @@
         "open": false
       },
       {
+        "name": "Shell Point Marina",
+        "city": "Ruskin, FL",
         "loa": 34,
         "h": 12,
         "w": 15000,
@@ -146,6 +172,8 @@
         "open": false
       },
       {
+        "name": "Lands End Marina",
+        "city": "Apollo Beach, FL",
         "loa": 32,
         "h": 12,
         "w": 14000,
@@ -156,6 +184,8 @@
         "open": false
       },
       {
+        "name": "Little Harbor Marina",
+        "city": "Ruskin, FL",
         "loa": 38,
         "h": 13,
         "w": 18000,
@@ -166,6 +196,8 @@
         "open": false
       },
       {
+        "name": "Apollo Beach Marina (Open Yard Benchmark)",
+        "city": "Apollo Beach, FL",
         "loa": 55,
         "h": 18,
         "w": 35000,
@@ -176,6 +208,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 14,
         "w": 30000,
@@ -186,6 +220,8 @@
         "open": true
       },
       {
+        "name": "⚠️ Standard 10x30 Self-Storage Units (Height Warning)",
+        "city": "Tampa & Riverview Corridors, FL",
         "loa": 27,
         "h": 7.8,
         "w": 10000,
@@ -214,6 +250,8 @@
     "url": "https://boatstorageradar.com/florida/miami-biscayne-bay/",
     "specs": [
       {
+        "name": "Haulover Marine Center (Suntex)",
+        "city": "North Miami Beach, FL",
         "loa": 55,
         "h": 15.5,
         "w": 70000,
@@ -224,6 +262,8 @@
         "open": false
       },
       {
+        "name": "Grove Harbour Marina",
+        "city": "Coconut Grove / Miami, FL",
         "loa": 46,
         "h": 13,
         "w": 30000,
@@ -234,6 +274,8 @@
         "open": false
       },
       {
+        "name": "Regatta Harbour Marina (fka Grove Key)",
+        "city": "Coconut Grove / Miami, FL",
         "loa": 42,
         "h": 12,
         "w": 25000,
@@ -244,6 +286,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 44,
         "h": 16,
         "w": 35000,
@@ -254,6 +298,8 @@
         "open": true
       },
       {
+        "name": "Rickenbacker Marina",
+        "city": "Key Biscayne / Virginia Key, FL",
         "loa": 50,
         "h": 14,
         "w": 40000,
@@ -264,6 +310,8 @@
         "open": false
       },
       {
+        "name": "Marine Stadium Marina (City of Miami)",
+        "city": "Virginia Key / Miami, FL",
         "loa": 40,
         "h": 12,
         "w": 18000,
@@ -274,6 +322,8 @@
         "open": false
       },
       {
+        "name": "Hi-Lift Marina (Loggerhead / ELS)",
+        "city": "Aventura / Sunny Isles, FL",
         "loa": 43,
         "h": 12,
         "w": 25000,
@@ -284,6 +334,8 @@
         "open": false
       },
       {
+        "name": "TNT Marine Center",
+        "city": "North Miami, FL",
         "loa": 45,
         "h": 13,
         "w": 22000,
@@ -294,6 +346,8 @@
         "open": false
       },
       {
+        "name": "Keystone Point Marina",
+        "city": "North Miami, FL",
         "loa": 42,
         "h": 14,
         "w": 28000,
@@ -304,6 +358,8 @@
         "open": false
       },
       {
+        "name": "North Beach Marina",
+        "city": "Miami (Little River), FL",
         "loa": 33,
         "h": 11,
         "w": 20000,
@@ -314,6 +370,8 @@
         "open": false
       },
       {
+        "name": "Loggerhead South Miami Marina",
+        "city": "Homestead / Black Point, FL",
         "loa": 39,
         "h": 12,
         "w": 22000,
@@ -324,6 +382,8 @@
         "open": false
       },
       {
+        "name": "Hurricane Cove Marina & Boatyard",
+        "city": "Miami (Miami River), FL",
         "loa": 85,
         "h": 18,
         "w": 170000,
@@ -334,6 +394,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 15,
         "w": 30000,
@@ -344,6 +406,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 25000,
@@ -354,6 +418,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -382,6 +448,8 @@
     "url": "https://boatstorageradar.com/florida/fort-lauderdale-broward/",
     "specs": [
       {
+        "name": "F3 Marina Fort Lauderdale",
+        "city": "Fort Lauderdale, FL",
         "loa": 46,
         "h": 18,
         "w": 32000,
@@ -392,6 +460,8 @@
         "open": false
       },
       {
+        "name": "Harbour Towne Marina (Suntex)",
+        "city": "Dania Beach, FL",
         "loa": 50,
         "h": 15,
         "w": 30000,
@@ -402,6 +472,8 @@
         "open": false
       },
       {
+        "name": "PORT 32 Fort Lauderdale",
+        "city": "Fort Lauderdale, FL",
         "loa": 55,
         "h": 16,
         "w": 30000,
@@ -412,6 +484,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 46,
         "h": 16,
         "w": 35000,
@@ -422,6 +496,8 @@
         "open": true
       },
       {
+        "name": "The Port Marina (Automated Rackominium)",
+        "city": "Fort Lauderdale, FL",
         "loa": 52,
         "h": 16.5,
         "w": 35000,
@@ -432,6 +508,8 @@
         "open": false
       },
       {
+        "name": "Loggerhead Marina – Hidden Harbour (Suntex)",
+        "city": "Pompano Beach, FL",
         "loa": 43,
         "h": 15,
         "w": 35000,
@@ -442,6 +520,8 @@
         "open": false
       },
       {
+        "name": "Marina One (East Yacht Club Building)",
+        "city": "Deerfield Beach, FL",
         "loa": 45,
         "h": 15,
         "w": 30000,
@@ -452,6 +532,8 @@
         "open": false
       },
       {
+        "name": "Boathouse Marine Center",
+        "city": "Pompano Beach, FL",
         "loa": 42,
         "h": 14,
         "w": 26000,
@@ -462,6 +544,8 @@
         "open": false
       },
       {
+        "name": "Complete Marine",
+        "city": "Pompano Beach, FL",
         "loa": 50,
         "h": 15,
         "w": 25000,
@@ -472,6 +556,8 @@
         "open": false
       },
       {
+        "name": "Thunderboat Marine Service Center",
+        "city": "Dania Beach, FL",
         "loa": 42,
         "h": 11.2,
         "w": 22000,
@@ -482,6 +568,8 @@
         "open": false
       },
       {
+        "name": "InterMarine Fort Lauderdale (Marina Mile)",
+        "city": "Fort Lauderdale, FL",
         "loa": 35,
         "h": 11.2,
         "w": 16000,
@@ -492,6 +580,8 @@
         "open": false
       },
       {
+        "name": "Riverfront Marina",
+        "city": "Fort Lauderdale, FL",
         "loa": 39,
         "h": 12.5,
         "w": 20000,
@@ -502,6 +592,8 @@
         "open": false
       },
       {
+        "name": "Mizner Marina",
+        "city": "Deerfield Beach, FL",
         "loa": 32,
         "h": 10.5,
         "w": 12000,
@@ -512,6 +604,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -522,6 +616,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 25000,
@@ -532,6 +628,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -560,6 +658,8 @@
     "url": "https://boatstorageradar.com/florida/sarasota-bradenton/",
     "specs": [
       {
+        "name": "Safe Harbor Pier 77",
+        "city": "Bradenton (Perico Island), FL",
         "loa": 40,
         "h": 14.5,
         "w": 30000,
@@ -570,6 +670,8 @@
         "open": false
       },
       {
+        "name": "Phillippi Harbor Club (Rackominium)",
+        "city": "Sarasota, FL",
         "loa": 37,
         "h": 17.3,
         "w": 25000,
@@ -580,6 +682,8 @@
         "open": false
       },
       {
+        "name": "MarineMax Sarasota",
+        "city": "Sarasota (City Island), FL",
         "loa": 42,
         "h": 14.5,
         "w": 28000,
@@ -590,6 +694,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 15.5,
         "w": 35000,
@@ -600,6 +706,8 @@
         "open": true
       },
       {
+        "name": "Hidden Harbor Marina",
+        "city": "South Sarasota, FL",
         "loa": 40,
         "h": 14,
         "w": 25000,
@@ -610,6 +718,8 @@
         "open": false
       },
       {
+        "name": "Safe Harbor Siesta Key",
+        "city": "Siesta Key / Sarasota, FL",
         "loa": 38,
         "h": 13.5,
         "w": 22000,
@@ -620,6 +730,8 @@
         "open": false
       },
       {
+        "name": "Sara Bay Marina",
+        "city": "North Sarasota, FL",
         "loa": 40,
         "h": 13.5,
         "w": 22000,
@@ -630,6 +742,8 @@
         "open": false
       },
       {
+        "name": "Manatee River Marina (fka Tarpon Pointe)",
+        "city": "Bradenton / Palmetto, FL",
         "loa": 40,
         "h": 14,
         "w": 16800,
@@ -640,6 +754,8 @@
         "open": false
       },
       {
+        "name": "Cortez Village Marina (Loggerhead)",
+        "city": "Cortez / Bradenton, FL",
         "loa": 30,
         "h": 12,
         "w": 15000,
@@ -650,6 +766,8 @@
         "open": false
       },
       {
+        "name": "Gulf Harbor Marina (Rackominium)",
+        "city": "Nokomis / Venice, FL",
         "loa": 39.5,
         "h": 13.5,
         "w": 25000,
@@ -660,6 +778,8 @@
         "open": false
       },
       {
+        "name": "Osprey Harbor Village Marina",
+        "city": "Osprey, FL",
         "loa": 36,
         "h": 12,
         "w": 20000,
@@ -670,6 +790,8 @@
         "open": false
       },
       {
+        "name": "MarineMax Venice",
+        "city": "Venice, FL",
         "loa": 40,
         "h": 13.5,
         "w": 25000,
@@ -680,6 +802,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -690,6 +814,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 38,
         "h": 14.5,
         "w": 22000,
@@ -700,6 +826,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -728,6 +856,8 @@
     "url": "https://boatstorageradar.com/florida/naples-marco-island/",
     "specs": [
       {
+        "name": "Gulf Star Marina (Robotic ASAR)",
+        "city": "Fort Myers Beach, FL",
         "loa": 40,
         "h": 14,
         "w": 20000,
@@ -738,6 +868,8 @@
         "open": false
       },
       {
+        "name": "Rose Marina (fka Marco River Marina)",
+        "city": "Marco Island, FL",
         "loa": 50,
         "h": 15,
         "w": 35000,
@@ -748,6 +880,8 @@
         "open": false
       },
       {
+        "name": "Hamilton Harbor Yacht Club",
+        "city": "Naples, FL",
         "loa": 55,
         "h": 16,
         "w": 55000,
@@ -758,6 +892,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 44,
         "h": 15,
         "w": 35000,
@@ -768,6 +904,8 @@
         "open": true
       },
       {
+        "name": "Naples Boat Club (The Boathouse)",
+        "city": "Naples, FL",
         "loa": 40,
         "h": 15,
         "w": 42000,
@@ -778,6 +916,8 @@
         "open": false
       },
       {
+        "name": "Naples Bay Yacht Stowage",
+        "city": "Naples, FL",
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -788,6 +928,8 @@
         "open": false
       },
       {
+        "name": "PORT 32 Naples (fka Naples Harbour)",
+        "city": "Naples, FL",
         "loa": 42,
         "h": 11.5,
         "w": 28000,
@@ -798,6 +940,8 @@
         "open": false
       },
       {
+        "name": "Safe Harbor Calusa Island",
+        "city": "Goodland / South Marco, FL",
         "loa": 45,
         "h": 16,
         "w": 30000,
@@ -808,6 +952,8 @@
         "open": false
       },
       {
+        "name": "MarineMax Fort Myers (Deep Lagoon)",
+        "city": "Fort Myers, FL",
         "loa": 60,
         "h": 18,
         "w": 45000,
@@ -818,6 +964,8 @@
         "open": false
       },
       {
+        "name": "PORT 32 Marco Island",
+        "city": "Marco Island, FL",
         "loa": 37,
         "h": 11.5,
         "w": 20000,
@@ -828,6 +976,8 @@
         "open": false
       },
       {
+        "name": "Port Sanibel Marina",
+        "city": "Fort Myers / Punta Rassa, FL",
         "loa": 40,
         "h": 13.5,
         "w": 24000,
@@ -838,6 +988,8 @@
         "open": false
       },
       {
+        "name": "Bonita Bay Marina",
+        "city": "Bonita Springs, FL",
         "loa": 36,
         "h": 12,
         "w": 18000,
@@ -848,6 +1000,8 @@
         "open": false
       },
       {
+        "name": "Salty Sam's Marina",
+        "city": "Fort Myers Beach / San Carlos, FL",
         "loa": 44,
         "h": 14,
         "w": 27000,
@@ -858,6 +1012,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 15.5,
         "w": 30000,
@@ -868,6 +1024,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 25000,
@@ -878,6 +1036,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -906,6 +1066,8 @@
     "url": "https://boatstorageradar.com/florida/palm-beach-jupiter/",
     "specs": [
       {
+        "name": "PORT 32 Palm Beach Gardens",
+        "city": "Palm Beach Gardens, FL",
         "loa": 60,
         "h": 22,
         "w": 75000,
@@ -916,6 +1078,8 @@
         "open": false
       },
       {
+        "name": "Jupiter Pointe Club & Marina",
+        "city": "Tequesta / Jupiter, FL",
         "loa": 45,
         "h": 17,
         "w": 23000,
@@ -926,6 +1090,8 @@
         "open": false
       },
       {
+        "name": "Loggerhead Marina – Riviera Beach (Suntex)",
+        "city": "Riviera Beach, FL",
         "loa": 46,
         "h": 15.5,
         "w": 30000,
@@ -936,6 +1102,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 16,
         "w": 35000,
@@ -946,6 +1114,8 @@
         "open": true
       },
       {
+        "name": "Safe Harbor New Port Cove",
+        "city": "Riviera Beach, FL",
         "loa": 39,
         "h": 15,
         "w": 20000,
@@ -956,6 +1126,8 @@
         "open": false
       },
       {
+        "name": "Loggerhead Marina – Jupiter (Jonathan's Landing)",
+        "city": "Jupiter, FL",
         "loa": 40,
         "h": 15,
         "w": 24000,
@@ -966,6 +1138,8 @@
         "open": false
       },
       {
+        "name": "Palm Beach Yacht Center",
+        "city": "Hypoluxo / Boynton, FL",
         "loa": 38,
         "h": 14.5,
         "w": 25000,
@@ -976,6 +1150,8 @@
         "open": false
       },
       {
+        "name": "Gateway Marina",
+        "city": "Hypoluxo / Boynton, FL",
         "loa": 31,
         "h": 12.5,
         "w": 15000,
@@ -986,6 +1162,8 @@
         "open": false
       },
       {
+        "name": "Loggerhead Marina – Lantana (Suntex)",
+        "city": "Lantana, FL",
         "loa": 32,
         "h": 13.5,
         "w": 18000,
@@ -996,6 +1174,8 @@
         "open": false
       },
       {
+        "name": "Nautical Ventures / Northlake Marina",
+        "city": "North Palm Beach, FL",
         "loa": 38,
         "h": 14,
         "w": 22000,
@@ -1006,6 +1186,8 @@
         "open": false
       },
       {
+        "name": "Cracker Boy Boat Works (Storm Haul-Out Yard)",
+        "city": "Riviera Beach, FL",
         "loa": 110,
         "h": 22,
         "w": 300000,
@@ -1016,6 +1198,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -1026,6 +1210,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 25000,
@@ -1036,6 +1222,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -1064,6 +1252,8 @@
     "url": "https://boatstorageradar.com/florida/florida-keys/",
     "specs": [
       {
+        "name": "Stock Island Marina / Yacht Club (6000 Peninsular)",
+        "city": "Stock Island / Key West (MM 5), FL",
         "loa": 50,
         "h": 15,
         "w": 35000,
@@ -1074,6 +1264,8 @@
         "open": false
       },
       {
+        "name": "Ocean View Marina",
+        "city": "Marathon (MM 48), FL",
         "loa": 38,
         "h": 13,
         "w": 20000,
@@ -1084,6 +1276,8 @@
         "open": false
       },
       {
+        "name": "The Boat House Marina (Coral Lagoon)",
+        "city": "Marathon (MM 53.5), FL",
         "loa": 36,
         "h": 11,
         "w": 20000,
@@ -1094,6 +1288,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 44,
         "h": 16,
         "w": 35000,
@@ -1104,6 +1300,8 @@
         "open": true
       },
       {
+        "name": "MarineMax Marathon (fka Shelter Bay)",
+        "city": "Marathon (MM 54.2), FL",
         "loa": 39,
         "h": 13,
         "w": 26000,
@@ -1114,6 +1312,8 @@
         "open": false
       },
       {
+        "name": "Caloosa Cove Marina (Suntex)",
+        "city": "Islamorada (MM 73.8), FL",
         "loa": 30,
         "h": 11,
         "w": 18000,
@@ -1124,6 +1324,8 @@
         "open": false
       },
       {
+        "name": "SD Marine Group (fka Snake Creek Marina)",
+        "city": "Islamorada (MM 85.5), FL",
         "loa": 36,
         "h": 12,
         "w": 22000,
@@ -1134,6 +1336,8 @@
         "open": false
       },
       {
+        "name": "Tavernier Creek Marina",
+        "city": "Tavernier / Key Largo (MM 90.5), FL",
         "loa": 36,
         "h": 12,
         "w": 20000,
@@ -1144,6 +1348,8 @@
         "open": false
       },
       {
+        "name": "Mangrove Marina",
+        "city": "Tavernier (MM 91.7), FL",
         "loa": 40,
         "h": 13,
         "w": 26000,
@@ -1154,6 +1360,8 @@
         "open": false
       },
       {
+        "name": "Garrison Bight Marina",
+        "city": "Key West (MM 2), FL",
         "loa": 34,
         "h": 12,
         "w": 20000,
@@ -1164,6 +1372,8 @@
         "open": false
       },
       {
+        "name": "Pilot House Marina",
+        "city": "Key Largo (MM 99.6), FL",
         "loa": 25,
         "h": 11,
         "w": 14000,
@@ -1174,6 +1384,8 @@
         "open": false
       },
       {
+        "name": "Triton Sea Center",
+        "city": "Big Pine Key (MM 29.7), FL",
         "loa": 32,
         "h": 11.5,
         "w": 28000,
@@ -1184,6 +1396,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -1194,6 +1408,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 15,
         "w": 25000,
@@ -1204,6 +1420,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -1232,6 +1450,8 @@
     "url": "https://boatstorageradar.com/florida/jacksonville-st-augustine/",
     "specs": [
       {
+        "name": "St. Augustine Shipyard (Suntex)",
+        "city": "St. Augustine, FL",
         "loa": 40,
         "h": 14,
         "w": 25000,
@@ -1242,6 +1462,8 @@
         "open": false
       },
       {
+        "name": "Windward at Beach Marine",
+        "city": "Jacksonville Beach, FL",
         "loa": 46,
         "h": 15,
         "w": 30000,
@@ -1252,6 +1474,8 @@
         "open": false
       },
       {
+        "name": "Palm Cove Marina",
+        "city": "Jacksonville (ICW West), FL",
         "loa": 36,
         "h": 13,
         "w": 20000,
@@ -1262,6 +1486,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 44,
         "h": 15.5,
         "w": 35000,
@@ -1272,6 +1498,8 @@
         "open": true
       },
       {
+        "name": "Morningstar Marinas – Mayport",
+        "city": "Atlantic Beach / Mayport, FL",
         "loa": 30,
         "h": 12,
         "w": 15000,
@@ -1282,6 +1510,8 @@
         "open": false
       },
       {
+        "name": "Cat's Paw Marina",
+        "city": "St. Augustine, FL",
         "loa": 45,
         "h": 15,
         "w": 32000,
@@ -1292,6 +1522,8 @@
         "open": false
       },
       {
+        "name": "Amelia Island Marina (Suntex)",
+        "city": "Fernandina Beach / Amelia Island, FL",
         "loa": 32,
         "h": 12,
         "w": 18000,
@@ -1302,6 +1534,8 @@
         "open": false
       },
       {
+        "name": "Lakeshore Marine Center (Ortega River)",
+        "city": "Jacksonville (Ortega), FL",
         "loa": 40,
         "h": 13,
         "w": 15000,
@@ -1312,6 +1546,8 @@
         "open": false
       },
       {
+        "name": "Goodby's Creek Marina (High & Dry)",
+        "city": "Jacksonville (San Jose), FL",
         "loa": 30,
         "h": 11,
         "w": 15000,
@@ -1322,6 +1558,8 @@
         "open": false
       },
       {
+        "name": "Arlington Marina",
+        "city": "Jacksonville (Arlington), FL",
         "loa": 28,
         "h": 11,
         "w": 12000,
@@ -1332,6 +1570,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -1342,6 +1582,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 25000,
@@ -1352,6 +1594,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -1380,6 +1624,8 @@
     "url": "https://boatstorageradar.com/florida/destin-emerald-coast/",
     "specs": [
       {
+        "name": "Pirate's Cove Marina (Mega-Barn)",
+        "city": "Panama City Beach, FL",
         "loa": 48,
         "h": 17.5,
         "w": 35000,
@@ -1390,6 +1636,8 @@
         "open": false
       },
       {
+        "name": "Pensacola Marine Center ('The Barn')",
+        "city": "Pensacola, FL",
         "loa": 50,
         "h": 18,
         "w": 40000,
@@ -1400,6 +1648,8 @@
         "open": false
       },
       {
+        "name": "Safe Harbor Emerald Coast Marine",
+        "city": "Niceville / Destin Basin, FL",
         "loa": 40,
         "h": 16,
         "w": 28000,
@@ -1410,6 +1660,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 44,
         "h": 15.5,
         "w": 35000,
@@ -1420,6 +1672,8 @@
         "open": true
       },
       {
+        "name": "Legendary Marina (Destin)",
+        "city": "Destin, FL",
         "loa": 50,
         "h": 17,
         "w": 40000,
@@ -1430,6 +1684,8 @@
         "open": false
       },
       {
+        "name": "Treasure Island Marina",
+        "city": "Panama City Beach, FL",
         "loa": 37,
         "h": 15,
         "w": 20000,
@@ -1440,6 +1696,8 @@
         "open": false
       },
       {
+        "name": "Point South Marina at Port St. Joe",
+        "city": "Port St. Joe, FL",
         "loa": 45,
         "h": 16,
         "w": 30000,
@@ -1450,6 +1708,8 @@
         "open": false
       },
       {
+        "name": "Bluewater High & Dry (Bluewater Bay)",
+        "city": "Niceville, FL",
         "loa": 36,
         "h": 14,
         "w": 20000,
@@ -1460,6 +1720,8 @@
         "open": false
       },
       {
+        "name": "Lighthouse Marina (North Grand Lagoon)",
+        "city": "Panama City Beach, FL",
         "loa": 46,
         "h": 17,
         "w": 35000,
@@ -1470,6 +1732,8 @@
         "open": false
       },
       {
+        "name": "Holiday Harbor Marina",
+        "city": "Perdido Key / West Pensacola, FL",
         "loa": 45,
         "h": 15,
         "w": 28000,
@@ -1480,6 +1744,8 @@
         "open": false
       },
       {
+        "name": "Shalimar Harbor Marina (fka Two Georges)",
+        "city": "Shalimar / Fort Walton Beach, FL",
         "loa": 32,
         "h": 12.5,
         "w": 18000,
@@ -1490,6 +1756,8 @@
         "open": false
       },
       {
+        "name": "Watson Landings Marina",
+        "city": "Panama City, FL",
         "loa": 32,
         "h": 13.5,
         "w": 18000,
@@ -1500,6 +1768,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -1510,6 +1780,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 25000,
@@ -1520,6 +1792,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -1548,6 +1822,8 @@
     "url": "https://boatstorageradar.com/texas/houston-galveston-bay/",
     "specs": [
       {
+        "name": "Marina Bay Harbor (VIP Marinas)",
+        "city": "Clear Lake Shores / Kemah, TX",
         "loa": 50,
         "h": 13,
         "w": 35000,
@@ -1558,6 +1834,8 @@
         "open": false
       },
       {
+        "name": "Galveston Yacht Marina (fka GYB)",
+        "city": "Galveston Island, TX",
         "loa": 42,
         "h": 13,
         "w": 28000,
@@ -1568,6 +1846,8 @@
         "open": false
       },
       {
+        "name": "Morningstar Marinas Surfside",
+        "city": "Surfside Beach / Freeport, TX",
         "loa": 46,
         "h": 14,
         "w": 35000,
@@ -1578,6 +1858,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 14.5,
         "w": 35000,
@@ -1588,6 +1870,8 @@
         "open": true
       },
       {
+        "name": "MarineMax Houston (fka Endeavour Marina)",
+        "city": "Seabrook / Clear Lake, TX",
         "loa": 42,
         "h": 13,
         "w": 28000,
@@ -1598,6 +1882,8 @@
         "open": false
       },
       {
+        "name": "Freeport Marina (21-Ft Federal Levee Gate)",
+        "city": "Freeport, TX",
         "loa": 38,
         "h": 12,
         "w": 22000,
@@ -1608,6 +1894,8 @@
         "open": false
       },
       {
+        "name": "Brentwood Marina",
+        "city": "Galveston Island, TX",
         "loa": 42,
         "h": 13,
         "w": 19050,
@@ -1618,6 +1906,8 @@
         "open": false
       },
       {
+        "name": "Marina Del Sol",
+        "city": "Kemah / Clear Lake, TX",
         "loa": 30,
         "h": 10,
         "w": 14000,
@@ -1628,6 +1918,8 @@
         "open": false
       },
       {
+        "name": "Marina Bay Storage and Marina (Covered Lifts)",
+        "city": "League City / Kemah, TX",
         "loa": 28,
         "h": 11,
         "w": 12000,
@@ -1638,6 +1930,8 @@
         "open": false
       },
       {
+        "name": "Houston Yacht Club (Dry Yard & Slings)",
+        "city": "La Porte / Shoreacres, TX",
         "loa": 30,
         "h": 18,
         "w": 9000,
@@ -1648,6 +1942,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 14,
         "w": 30000,
@@ -1658,6 +1954,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 45,
         "h": 14.5,
         "w": 25000,
@@ -1668,6 +1966,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -1696,6 +1996,8 @@
     "url": "https://boatstorageradar.com/california/san-diego-orange-county/",
     "specs": [
       {
+        "name": "Lido Dry Stack (Newport Harbor Shipyard)",
+        "city": "Newport Beach, CA",
         "loa": 40,
         "h": 14,
         "w": 28000,
@@ -1706,6 +2008,8 @@
         "open": false
       },
       {
+        "name": "Intrepid Boatworks (Driscoll's Shelter Island)",
+        "city": "San Diego (Shelter Island), CA",
         "loa": 32,
         "h": 11.5,
         "w": 15000,
@@ -1716,6 +2020,8 @@
         "open": false
       },
       {
+        "name": "Embarcadero Marina at Dana Point Harbor",
+        "city": "Dana Point, CA",
         "loa": 30,
         "h": 18,
         "w": 18000,
@@ -1726,6 +2032,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 14.5,
         "w": 25000,
@@ -1736,6 +2044,8 @@
         "open": true
       },
       {
+        "name": "Newport Dunes Waterfront Resort & Marina",
+        "city": "Newport Beach (Back Bay), CA",
         "loa": 45,
         "h": 18,
         "w": 20000,
@@ -1746,6 +2056,8 @@
         "open": false
       },
       {
+        "name": "Cabrillo Way Marina (Crane-Hoist Dry Yard)",
+        "city": "San Pedro / Long Beach Corridor, CA",
         "loa": 46,
         "h": 22,
         "w": 20000,
@@ -1756,6 +2068,8 @@
         "open": false
       },
       {
+        "name": "Pier 32 Marina (North Dry Trailer Yard)",
+        "city": "National City / South San Diego Bay, CA",
         "loa": 42,
         "h": 22,
         "w": 20000,
@@ -1766,6 +2080,8 @@
         "open": false
       },
       {
+        "name": "Driscoll Mission Bay (Yard & Dry-Sail)",
+        "city": "San Diego (Mission Bay), CA",
         "loa": 40,
         "h": 22,
         "w": 200000,
@@ -1776,6 +2092,8 @@
         "open": false
       },
       {
+        "name": "Bayside Village Marina",
+        "city": "Newport Beach (Upper Bay), CA",
         "loa": 38,
         "h": 18,
         "w": 18000,
@@ -1786,6 +2104,8 @@
         "open": false
       },
       {
+        "name": "Sunset Aquatic Marina",
+        "city": "Huntington Beach, CA",
         "loa": 38,
         "h": 20,
         "w": 18000,
@@ -1796,6 +2116,8 @@
         "open": false
       },
       {
+        "name": "San Diego Mission Bay Boat & Ski Club",
+        "city": "San Diego (Mission Bay), CA",
         "loa": 30,
         "h": 18,
         "w": 12000,
@@ -1806,6 +2128,8 @@
         "open": false
       },
       {
+        "name": "Safe Harbor South Bay (Chula Vista)",
+        "city": "Chula Vista / San Diego Bay, CA",
         "loa": 25,
         "h": 18,
         "w": 10000,
@@ -1816,6 +2140,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 14.5,
         "w": 25000,
@@ -1826,6 +2152,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14,
         "w": 22000,
@@ -1836,6 +2164,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,
@@ -1864,6 +2194,8 @@
     "url": "https://boatstorageradar.com/south-carolina/charleston-mount-pleasant/",
     "specs": [
       {
+        "name": "PORT 32 Charleston – Ripley Light Marina",
+        "city": "Charleston (West Ashley), SC",
         "loa": 40,
         "h": 14,
         "w": 20000,
@@ -1874,6 +2206,8 @@
         "open": false
       },
       {
+        "name": "Shem Creek Marina (Bowline)",
+        "city": "Mount Pleasant, SC",
         "loa": 32,
         "h": 12,
         "w": 15000,
@@ -1884,6 +2218,8 @@
         "open": false
       },
       {
+        "name": "Seabreeze Marina",
+        "city": "Downtown Charleston, SC",
         "loa": 35,
         "h": 12,
         "w": 18000,
@@ -1894,6 +2230,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 42,
         "h": 15,
         "w": 30000,
@@ -1904,6 +2242,8 @@
         "open": true
       },
       {
+        "name": "Daniel Island Marina",
+        "city": "Daniel Island / Charleston, SC",
         "loa": 32,
         "h": 11.5,
         "w": 16000,
@@ -1914,6 +2254,8 @@
         "open": false
       },
       {
+        "name": "Loggerhead RiversEdge Marina (fka Duncan's)",
+        "city": "North Charleston, SC",
         "loa": 35,
         "h": 12.5,
         "w": 18000,
@@ -1924,6 +2266,8 @@
         "open": false
       },
       {
+        "name": "Dolphin Cove Marina",
+        "city": "North Charleston, SC",
         "loa": 30,
         "h": 11.5,
         "w": 15000,
@@ -1934,6 +2278,8 @@
         "open": false
       },
       {
+        "name": "Clark Island Marina",
+        "city": "Johns Island / West Ashley, SC",
         "loa": 35,
         "h": 12.5,
         "w": 18000,
@@ -1944,6 +2290,8 @@
         "open": false
       },
       {
+        "name": "Isle of Palms Marina",
+        "city": "Isle of Palms, SC",
         "loa": 32,
         "h": 12,
         "w": 16000,
@@ -1954,6 +2302,8 @@
         "open": false
       },
       {
+        "name": "Safe Harbor City Boatyard",
+        "city": "North Charleston / Wando, SC",
         "loa": 38,
         "h": 13,
         "w": 20000,
@@ -1964,6 +2314,8 @@
         "open": false
       },
       {
+        "name": "Bohicket Marina & Market",
+        "city": "Johns Island / Kiawah & Seabrook, SC",
         "loa": 28,
         "h": 11.5,
         "w": 14000,
@@ -1974,6 +2326,8 @@
         "open": false
       },
       {
+        "name": "Hidden Cove Marina (Freshwater Cooper River)",
+        "city": "Moncks Corner / Upper Cooper, SC",
         "loa": 32,
         "h": 12,
         "w": 15000,
@@ -1984,6 +2338,8 @@
         "open": false
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 25000,
@@ -1994,6 +2350,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 40,
         "h": 14.5,
         "w": 22000,
@@ -2004,6 +2362,8 @@
         "open": true
       },
       {
+        "name": null,
+        "city": null,
         "loa": 29,
         "h": 7.8,
         "w": 12000,

@@ -1,4 +1,4 @@
-import { defineConfig } from "cf/config";
+import { defineConfig, bindings } from "cf/config";
 
 export default defineConfig({
   worker: {
@@ -6,8 +6,14 @@ export default defineConfig({
     compatibilityDate: "2026-09-21",
     entrypoint: "./src/index.ts",
     domains: ["mcp.boatstorageradar.com"],
+    env: {
+      LEADS_KV: bindings.kv({ id: "575c583ca8c24dd3a3430a00003f51ad" })
+    },
     observability: {
-      enabled: true
+      enabled: true,
+      traces: {
+        enabled: true
+      }
     }
   }
 });
