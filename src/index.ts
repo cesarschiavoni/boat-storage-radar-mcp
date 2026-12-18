@@ -6,7 +6,8 @@ interface Env {
   };
 }
 
-const SERVER_VERSION = '2.0.0';
+const SERVER_VERSION = '2.1.0';
+const VALID_ADJACENT_NEEDS = ['boat_hauling', 'named_storm_insurance', 'hurricane_haulout'] as const;
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'] as const;
 
 const CORS_HEADERS: Record<string, string> = {
@@ -108,6 +109,12 @@ const TOOLS = [
           type: 'string',
           enum: ['free_weekly_digest', '90_day_hunter_39', '180_day_all_us_69', 'broker_pro_119'],
           description: 'Requested radar tier ($0 charged today; locks priority access rate). Default: 90_day_hunter_39'
+        },
+        adjacent_needs: {
+          type: 'array',
+          items: { type: 'string', enum: ['boat_hauling', 'named_storm_insurance', 'hurricane_haulout'] },
+          description:
+            'Optional adjacent coastal owner needs to attach to the alert profile: boat_hauling (inland Zone X transport), named_storm_insurance (marine policy quote match), or hurricane_haulout (pre-storm evacuation priority).'
         }
       }
     }
@@ -242,6 +249,21 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
     const stormAndTax = Math.round((base + overhang + ttop) * taxRate + 70);
     const trueOtdMonthly = base + overhang + ttop + stormAndTax;
 
+    const nextStepUrls: Record<string, string> = {
+      interactiveFitmentMatrixAndMap: withUtm(basin.url),
+      reserveOpenTodayInlandBarn: withUtm(basin.url, '#overflow-cpa'),
+      activate24x7WaitlistRadarAndFeeDossier: withUtm(basin.url, '#open-radar')
+    };
+    if (matchingOpenInland > 0) {
+      nextStepUrls.inlandBoatHaulingOptions = withUtm(basin.url, '#boat-hauling');
+    }
+    if (clause !== 'any' || ruledOut > 0) {
+      nextStepUrls.namedStormInsuranceOptions = withUtm(basin.url, '#marine-insurance');
+    }
+    if (basin.stateAbbr !== 'CA') {
+      nextStepUrls.emergencyHurricaneHaulOut = withUtm(basin.url, '#hurricane-haulout');
+    }
+
     return toolOk({
       source: 'BoatStorageRadar.com',
       basin: `${basin.name}, ${basin.stateAbbr}`,
@@ -263,12 +285,8 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
         rateInflation2024To2027: basin.inflationPct,
         historicalRackDropWindow: basin.peakDropWindowEn
       },
-      nextStepUrls: {
-        interactiveFitmentMatrixAndMap: withUtm(basin.url),
-        reserveOpenTodayInlandBarn: withUtm(basin.url, '#overflow-cpa'),
-        activate24x7WaitlistRadarAndFeeDossier: withUtm(basin.url, '#open-radar')
-      },
-      note: 'Top 3 verified public coastal marinas shown above (no phone numbers or unpublished T-top/beam surcharge sheets). Use activate_waitlist_radar to enroll the user directly or link to the interactive matrix URL for all facilities, geospatial map, and open-today Zone X inland reservations.'
+      nextStepUrls,
+      note: 'Top 3 verified public coastal marinas shown above (no phone numbers or unpublished T-top/beam surcharge sheets). Use activate_waitlist_radar (with optional adjacent_needs for boat_hauling, named_storm_insurance, or hurricane_haulout) to enroll the user directly, or link to the interactive matrix URL.'
     });
   }
 
@@ -289,6 +307,10 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
     const height = Number(args.height_ft ?? 10.5);
     const weight = Number(args.weight_lbs ?? 7500);
     const stormClause = String(args.storm_clause || 'any').slice(0, 40);
+    const rawNeeds = Array.isArray(args.adjacent_needs) ? args.adjacent_needs : [];
+    const adjacentNeeds = Array.from(
+      new Set(rawNeeds.map((x: unknown) => String(x)).filter((x) => (VALID_ADJACENT_NEEDS as readonly string[]).includes(x)))
+    );
     const now = new Date().toISOString();
 
     const record = {
@@ -305,6 +327,7 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
       boatHeightFt: height,
       boatWeightLbs: weight,
       stormClause,
+      adjacentNeeds,
       createdAt: now
     };
 
@@ -315,9 +338,20 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
         basin: basin.shortName,
         priceUsd: planInfo.priceUsd,
         leadType: 'mcp_waitlist_radar',
-        source: 'mcp_agent'
+        source: 'mcp_agent',
+        adjacentNeeds: adjacentNeeds.join(',')
       }
     });
+
+    const nextStepUrls: Record<string, string> = {
+      interactiveBasinMatrix: withUtm(basin.url),
+      openTodayInlandEscape: withUtm(basin.url, '#overflow-cpa')
+    };
+    if (adjacentNeeds.includes('boat_hauling')) nextStepUrls.inlandBoatHaulingOptions = withUtm(basin.url, '#boat-hauling');
+    if (adjacentNeeds.includes('named_storm_insurance')) nextStepUrls.namedStormInsuranceOptions = withUtm(basin.url, '#marine-insurance');
+    if (adjacentNeeds.includes('hurricane_haulout') && basin.stateAbbr !== 'CA') {
+      nextStepUrls.emergencyHurricaneHaulOut = withUtm(basin.url, '#hurricane-haulout');
+    }
 
     return toolOk({
       ok: true,
@@ -327,11 +361,9 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
       email,
       basin: `${basin.name}, ${basin.stateAbbr}`,
       vesselProfile: { loa_ft: loa, height_ft: height, weight_lbs: weight, storm_clause: stormClause },
+      adjacentNeeds,
       registeredAt: now,
-      nextStepUrls: {
-        interactiveBasinMatrix: withUtm(basin.url),
-        openTodayInlandEscape: withUtm(basin.url, '#overflow-cpa')
-      },
+      nextStepUrls,
       message: `Priority waitlist radar activated for ${email} in ${basin.shortName} (${planInfo.label}, $0 charged today).`
     });
   }
