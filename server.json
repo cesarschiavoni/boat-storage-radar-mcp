@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.boatstorageradar/boat-storage-radar-mcp",
+  "title": "BoatStorageRadar MCP",
+  "description": "US dry-stack marina fitment, T-top clearance, OTD costs & waitlist radar across 12 basins.",
+  "repository": {
+    "url": "https://github.com/cesarschiavoni/boat-storage-radar-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://boatstorageradar.com/mcp/",
+  "version": "2.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.boatstorageradar.com/mcp"
+    }
+  ]
+}
