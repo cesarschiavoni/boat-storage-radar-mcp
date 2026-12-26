@@ -7,7 +7,8 @@ export default defineConfig({
     entrypoint: "./src/index.ts",
     domains: ["mcp.boatstorageradar.com"],
     env: {
-      LEADS_KV: bindings.kv({ id: "575c583ca8c24dd3a3430a00003f51ad" })
+      LEADS_KV: bindings.kv({ id: "575c583ca8c24dd3a3430a00003f51ad" }),
+      INTENT_ROUTER_URL: bindings.text("https://router.calibmcp.com")
     },
     observability: {
       enabled: true,

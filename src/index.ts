@@ -4,6 +4,63 @@ interface Env {
   LEADS_KV: {
     put: (key: string, value: string, options?: { metadata?: Record<string, unknown> }) => Promise<void>;
   };
+  INTENT_ROUTER_URL?: string;
+  INTENT_ROUTER_KEY?: string;
+}
+
+async function forwardToIntentRouter(env: Env, payload: Record<string, unknown>): Promise<void> {
+  if (!env.INTENT_ROUTER_URL || !env.INTENT_ROUTER_KEY) return;
+  try {
+    await fetch(`${env.INTENT_ROUTER_URL}/v1/ingest`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Router-Key': env.INTENT_ROUTER_KEY
+      },
+      body: JSON.stringify(payload)
+    });
+  } catch {
+    // Non-blocking fallback: KV record is already stored
+  }
+}
+
+const POSTHOG_KEY = 'phc_uWNVjRje3pxJRyp6Ze6DgN3gmEbqvPoHmhMsv7LNLY7x';
+const POSTHOG_HOST = 'https://us.i.posthog.com';
+
+async function capturePostHogEvent(
+  event: string,
+  distinctId: string,
+  properties: Record<string, unknown>
+): Promise<void> {
+  if (!POSTHOG_KEY) return;
+  const cleanProps: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(properties)) {
+    if (v !== undefined) cleanProps[k] = v;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2000);
+  try {
+    await fetch(`${POSTHOG_HOST}/capture/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        api_key: POSTHOG_KEY,
+        event,
+        distinct_id: distinctId,
+        properties: {
+          site_project: 'boat-storage-radar',
+          source: 'mcp_worker',
+          $lib: 'cloudflare-worker',
+          ...cleanProps
+        }
+      })
+    });
+  } catch {
+    // Non-blocking: never affect Worker responses
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const SERVER_VERSION = '2.1.0';
@@ -162,7 +219,7 @@ function withUtm(url: string, hash = ''): string {
   return `${url}?${UTM}${hash}`;
 }
 
-async function handleToolCall(name: string, args: Record<string, any> = {}, env: Env) {
+async function handleToolCall(name: string, args: Record<string, any> = {}, env: Env, ctx?: ExecutionContext) {
   if (name === 'list_us_basins') {
     const st = typeof args.state === 'string' ? args.state.toUpperCase().trim() : '';
     const filtered = st ? basins.filter((b) => b.stateAbbr === st) : basins;
@@ -188,7 +245,20 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
   if (name === 'check_boat_fitment_summary') {
     const basin = findBasin(String(args.basin || ''));
     if (!basin) {
-      return toolErr(`Basin not found. Available: ${basins.map((b) => b.slug).join(', ')}`);
+      return toolOk({
+        source: 'BoatStorageRadar.com',
+        basinMatched: false,
+        requestedBasin: String(args.basin || '').slice(0, 80),
+        message: 'No audited coastal basin matched that value. Pick one of the 12 audited US basin slugs below and re-run check_boat_fitment_summary.',
+        availableBasins: basins.map((b) => ({
+          slug: b.slug,
+          name: b.name,
+          state: b.stateAbbr,
+          auditedFacilities: b.specs.length,
+          liveMatrixUrl: withUtm(b.url)
+        })),
+        nationalIndexUrl: withUtm('https://boatstorageradar.com/studies/florida-boat-storage-index/')
+      });
     }
 
     const loa = Number(args.loa_ft ?? 28);
@@ -343,6 +413,23 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
       }
     });
 
+    if (env.INTENT_ROUTER_URL && env.INTENT_ROUTER_KEY) {
+      const task = forwardToIntentRouter(env, {
+        intent_id: `BOAT-${now.slice(0, 10).replace(/-/g, '')}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+        vertical_id: 'boat',
+        source: 'mcp_agent',
+        intent_type: 'waitlist_radar',
+        buyer_email: email,
+        state: basin.stateAbbr,
+        urgency: planKey,
+        summary: `Basin: ${basin.name} | LOA: ${loa}ft, Height: ${height}ft, Weight: ${weight}lbs, Storm clause: ${stormClause} | Plan: ${planInfo.label} | Adjacent: ${adjacentNeeds.join(', ') || 'none'}`,
+        category_tags: adjacentNeeds,
+        raw_payload: record
+      });
+      if (ctx) ctx.waitUntil(task);
+      else await task;
+    }
+
     const nextStepUrls: Record<string, string> = {
       interactiveBasinMatrix: withUtm(basin.url),
       openTodayInlandEscape: withUtm(basin.url, '#overflow-cpa')
@@ -372,7 +459,7 @@ async function handleToolCall(name: string, args: Record<string, any> = {}, env:
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') {
@@ -415,6 +502,31 @@ export default {
         await env.LEADS_KV.put(key, JSON.stringify(record), {
           metadata: { email, basin: record.basin, priceUsd: record.priceUsd, leadType: record.leadType, source: 'web_form' }
         });
+        ctx.waitUntil(
+          capturePostHogEvent('web_lead_submitted', 'web-lead-anonymous', {
+            lead_type: record.leadType,
+            basin: record.basin,
+            plan: record.plan,
+            price_usd: record.priceUsd,
+            lang: record.lang,
+            storm_clause: record.stormClause
+          })
+        );
+        if (env.INTENT_ROUTER_URL && env.INTENT_ROUTER_KEY) {
+          ctx.waitUntil(
+            forwardToIntentRouter(env, {
+              intent_id: `BOAT-${now.slice(0, 10).replace(/-/g, '')}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+              vertical_id: 'boat',
+              source: 'web_form',
+              intent_type: record.leadType,
+              buyer_email: email,
+              state: record.basin,
+              urgency: record.plan || 'standard',
+              summary: `Web lead: ${record.basin} | LOA: ${record.boatLoaFt}ft, Height: ${record.boatHeightFt}ft, Weight: ${record.boatWeightLbs}lbs, Storm: ${record.stormClause}`,
+              raw_payload: record
+            })
+          );
+        }
         return new Response(JSON.stringify({ ok: true, saved: true }), {
           status: 200,
           headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
@@ -476,8 +588,20 @@ export default {
         if (method === 'tools/call') {
           const toolName = String(params?.name || '');
           const toolArgs = (params?.arguments || {}) as Record<string, any>;
-          const result = await handleToolCall(toolName, toolArgs, env);
+          const result = await handleToolCall(toolName, toolArgs, env, ctx);
           if (!result) return jsonRpcError(id, -32602, `Unknown tool: ${toolName}`);
+          const sessionId = request.headers.get('Mcp-Session-Id') || 'mcp-anonymous';
+          ctx.waitUntil(
+            capturePostHogEvent('mcp_tool_call', sessionId, {
+              tool_name: toolName,
+              is_error: Boolean((result as { isError?: boolean }).isError),
+              basin_matched: (result as { structuredContent?: { basinMatched?: boolean } }).structuredContent?.basinMatched,
+              state: typeof toolArgs.state === 'string' ? toolArgs.state.slice(0, 10) : undefined,
+              basin: typeof toolArgs.basin === 'string' ? toolArgs.basin.slice(0, 80) : undefined,
+              storm_clause: typeof toolArgs.storm_clause === 'string' ? toolArgs.storm_clause.slice(0, 40) : undefined,
+              plan: typeof toolArgs.plan === 'string' ? toolArgs.plan.slice(0, 60) : undefined
+            })
+          );
           return jsonRpcResult(id, result);
         }
         return jsonRpcError(id, -32601, `Method not found: ${method}`);
