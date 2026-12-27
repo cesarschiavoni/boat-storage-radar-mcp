@@ -71,8 +71,46 @@ const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version',
-  'Cache-Control': 'no-store'
+  'Cache-Control': 'no-store',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer'
 };
+
+const isolateRateBuckets = new Map<string, { count: number; expiresAt: number }>();
+
+async function checkEdgeRateLimit(ip: string, bucket: string, limit: number, windowSec: number): Promise<boolean> {
+  const now = Date.now();
+  const windowId = Math.floor(now / (windowSec * 1000));
+  const cacheKey = `https://rate-limit.internal/${bucket}/${encodeURIComponent(ip)}/${windowId}`;
+  try {
+    const cache = (caches as unknown as { default?: Cache }).default;
+    if (cache) {
+      const req = new Request(cacheKey);
+      const hit = await cache.match(req);
+      const current = hit ? Number((await hit.text()).trim()) || 0 : 0;
+      if (current >= limit) return false;
+      await cache.put(
+        req,
+        new Response(String(current + 1), {
+          headers: { 'Cache-Control': `public, max-age=${windowSec}` }
+        })
+      );
+      return true;
+    }
+  } catch {
+    // Fallback to isolate map
+  }
+  const existing = isolateRateBuckets.get(cacheKey);
+  if (!existing || now >= existing.expiresAt) {
+    isolateRateBuckets.set(cacheKey, { count: 1, expiresAt: now + windowSec * 1000 });
+    return true;
+  }
+  if (existing.count >= limit) return false;
+  existing.count += 1;
+  return true;
+}
 
 const STATE_TAX: Record<string, number> = { FL: 0.07, TX: 0.0825, CA: 0.0775, SC: 0.06 };
 const TOTAL_FACILITIES = basins.reduce((sum, b) => sum + b.specs.length, 0);
@@ -474,8 +512,29 @@ export default {
     }
 
     if ((url.pathname === '/lead' || url.pathname === '/lead/') && request.method === 'POST') {
+      const contentLen = Number(request.headers.get('content-length') || '0');
+      if (contentLen > 16384) {
+        return new Response(JSON.stringify({ ok: false, error: 'Payload too large' }), {
+          status: 413,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
+        });
+      }
+      const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
+      const allowed = await checkEdgeRateLimit(clientIp, 'boat-lead', 5, 600);
+      if (!allowed) {
+        return new Response(JSON.stringify({ ok: false, error: 'Rate limit exceeded' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
+        });
+      }
       try {
         const data = (await request.json()) as Record<string, any>;
+        if (data.website_hp) {
+          return new Response(JSON.stringify({ ok: true, saved: true }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS_HEADERS }
+          });
+        }
         const email = String(data.email || '').trim().toLowerCase();
         if (!email.includes('@') || !email.includes('.') || email.length > 160) {
           return new Response(JSON.stringify({ ok: false, error: 'Invalid email' }), {
@@ -588,6 +647,13 @@ export default {
         if (method === 'tools/call') {
           const toolName = String(params?.name || '');
           const toolArgs = (params?.arguments || {}) as Record<string, any>;
+          if (toolName === 'activate_waitlist_radar') {
+            const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
+            const allowed = await checkEdgeRateLimit(clientIp, 'boat-lead', 5, 600);
+            if (!allowed) {
+              return jsonRpcResult(id, toolErr('Rate limit exceeded. Please wait a few minutes before submitting another waitlist request.'));
+            }
+          }
           const result = await handleToolCall(toolName, toolArgs, env, ctx);
           if (!result) return jsonRpcError(id, -32602, `Unknown tool: ${toolName}`);
           const sessionId = request.headers.get('Mcp-Session-Id') || 'mcp-anonymous';

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "boatstorageradar",
+  "version": "1.0.1",
+  "description": "Audited US coastal dry-stack boat storage fitment (T-top clearance, forklift caps, hurricane ratings) and 2027 Out-the-Door cost benchmarks across 12 US basins (FL, TX, CA, SC).",
+  "author": {
+    "name": "BoatStorageRadar",
+    "email": "support@boatstorageradar.com",
+    "url": "https://boatstorageradar.com"
+  },
+  "homepage": "https://boatstorageradar.com/mcp/",
+  "license": "MIT",
+  "keywords": [
+    "boat-storage",
+    "dry-stack",
+    "marina",
+    "boating",
+    "hurricane-storage",
+    "florida",
+    "coastal"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BoatStorageRadar",
+        "shortDescription": "US dry-stack boat storage",
+        "longDescription": "BoatStorageRadar audits 183 US coastal dry-stack marinas and high-clearance indoor boat barns across 12 major basins in Florida, Texas, California, and South Carolina. Check how many facilities physically fit your vessel length (tip-to-prop LOA with engines), T-top/radar height, loaded weight, and marine insurance Named Storm clause, plus compare true 2027 Out-the-Door monthly invoices, waitlist durations, and Zone X inland barn savings.",
+        "developerName": "BoatStorageRadar",
+        "category": "Productivity",
+        "capabilities": [
+          "Check boat T-top & lift fitment",
+          "Compare 2027 US marina costs"
+        ],
+        "websiteURL": "https://boatstorageradar.com/mcp/",
+        "supportURL": "https://boatstorageradar.com/mcp/",
+        "privacyPolicyURL": "https://boatstorageradar.com/privacy/",
+        "termsOfServiceURL": "https://boatstorageradar.com/terms/",
+        "defaultPrompt": [
+          "Check dry-stack fitment for a 28ft boat with an 11.5ft T-top in Miami.",
+          "Compare 2027 dry-stack storage costs and waitlists across Florida basins.",
+          "How many storm-rated barns in Tampa Bay fit a 32ft, 12,000 lb vessel?"
+        ],
+        "brandColor": "#0F2942",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List all audited US coastal dry-stack boat storage basins",
+              "prompt": "Which US coastal boating basins does BoatStorageRadar cover and what are the 2027 Out-the-Door monthly dry-stack costs?",
+              "tools_triggered": "list_us_basins",
+              "expected_behavior": "Calls list_us_basins and returns the 12 audited basins across FL, TX, CA, and SC with quoted ranges, true 28-ft Out-the-Door costs, waitlist lengths, and links to BoatStorageRadar.com."
+            },
+            {
+              "description": "Filter audited basins by a specific US state (Florida)",
+              "prompt": "List the audited dry-stack boat storage basins in Florida with average waitlist times.",
+              "tools_triggered": "list_us_basins",
+              "expected_behavior": "Calls list_us_basins with state='FL' and summarizes the 9 audited Florida basins, waitlist ranges, and direct matrix URLs."
+            },
+            {
+              "description": "Check physical T-top and weight fitment in Miami",
+              "prompt": "How many dry-stack marinas in Miami can fit a 28 ft center console that is 11.5 ft tall with T-top and weighs 8,500 lbs?",
+              "tools_triggered": "check_boat_fitment_summary",
+              "expected_behavior": "Calls check_boat_fitment_summary with basin='miami-biscayne-bay', loa_ft=28, height_ft=11.5, weight_lbs=8500 and reports matching facilities, estimated true Out-the-Door monthly bill, and direct BoatStorageRadar.com links."
+            },
+            {
+              "description": "Check strict Cat-4 hurricane insurance compliance in Tampa Bay",
+              "prompt": "In Tampa Bay, how many storage facilities fit a 30 ft, 12 ft tall, 10,000 lb boat and meet a strict Cat-4 or 10-mile inland insurance clause?",
+              "tools_triggered": "check_boat_fitment_summary",
+              "expected_behavior": "Calls check_boat_fitment_summary with basin='tampa-bay', loa_ft=30, height_ft=12, weight_lbs=10000, storm_clause='cat4_or_inland' and reports matching storm-compliant facilities and inland savings."
+            },
+            {
+              "description": "Check San Diego / Orange County dry-stack fitment and inland savings",
+              "prompt": "Check boat storage fitment and 2027 costs in San Diego / Orange County for a 26 ft boat, 10 ft tall, 6,500 lbs.",
+              "tools_triggered": "check_boat_fitment_summary",
+              "expected_behavior": "Calls check_boat_fitment_summary with basin='san-diego-orange-county', loa_ft=26, height_ft=10, weight_lbs=6500 and returns matching facilities, CA Out-the-Door estimate, and interactive matrix URL."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated general boating maintenance question",
+              "prompt": "How often should I change the lower unit gear oil on a Yamaha F300 outboard engine?"
+            },
+            {
+              "description": "Unrelated weather forecast request",
+              "prompt": "What is the 5-day marine weather forecast and wave height off Key West this weekend?"
+            },
+            {
+              "description": "Unrelated car self-storage question outside marine domain",
+              "prompt": "What size climate-controlled self-storage unit do I need for a 2-bedroom apartment move in Chicago?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin is a read-only informational engineering data tool and does not sell products or process payments inside ChatGPT."
+      },
+      "publication": {
+        "countries": ["US"],
+        "release_notes": "Initial public release of BoatStorageRadar MCP covering 183 audited facilities across 12 US coastal basins."
+      }
+    }
+  }
+}
