@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "boatstorageradar",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Audited US coastal dry-stack boat storage fitment (T-top clearance, forklift caps, hurricane ratings) and 2027 Out-the-Door cost benchmarks across 12 US basins (FL, TX, CA, SC).",
   "author": {
-    "name": "BoatStorageRadar",
+    "name": "Cesar Fernando Schiavoni",
     "email": "support@boatstorageradar.com",
     "url": "https://boatstorageradar.com"
   },
@@ -25,7 +25,7 @@
         "displayName": "BoatStorageRadar",
         "shortDescription": "US dry-stack boat storage",
         "longDescription": "BoatStorageRadar audits 183 US coastal dry-stack marinas and high-clearance indoor boat barns across 12 major basins in Florida, Texas, California, and South Carolina. Check how many facilities physically fit your vessel length (tip-to-prop LOA with engines), T-top/radar height, loaded weight, and marine insurance Named Storm clause, plus compare true 2027 Out-the-Door monthly invoices, waitlist durations, and Zone X inland barn savings.",
-        "developerName": "BoatStorageRadar",
+        "developerName": "Cesar Fernando Schiavoni",
         "category": "Productivity",
         "capabilities": [
           "Check boat T-top & lift fitment",
@@ -98,7 +98,7 @@
       },
       "publication": {
         "countries": ["US"],
-        "release_notes": "Initial public release of BoatStorageRadar MCP covering 183 audited facilities across 12 US coastal basins."
+        "release_notes": "v1.0.2: Updated verified individual developer attribution (Cesar Fernando Schiavoni) for BoatStorageRadar MCP covering 183 audited facilities across 12 US coastal basins."
       }
     }
   }
